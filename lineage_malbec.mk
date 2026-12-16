@@ -164,7 +164,8 @@ $(call inherit-product, vendor/gapps/arm64/arm64-vendor.mk)
 
 PRODUCT_NAME := lineage_malbec
 PRODUCT_DEVICE := malbec
-PRODUCT_MANUFACTURER := Lenovo
+# Match TB390FU stock exactly. DAP checks the manufacturer case-sensitively.
+PRODUCT_MANUFACTURER := LENOVO
 PRODUCT_BRAND := Lenovo
 PRODUCT_MODEL := TB390FU
 
