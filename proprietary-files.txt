@@ -1752,7 +1752,7 @@ vendor/lib64/vendor.qti.hardware.trustedui-V1-ndk.so
 
 # USB
 vendor/bin/hw/vendor.lenovo.hardware.usb-service
-vendor/bin/init.qcom.usb.sh
+vendor/bin/init.qcom.usb.sh|371c9cc2f1f5e6664d15b85757799c0d6ca8c3cb|3c368d3705e44a1f9ff46e35a7e0bdd603e1cd93
 vendor/etc/usb_compositions.conf
 vendor/lib64/vendor.lenovo.hardware.usb-V2-ndk.so
 

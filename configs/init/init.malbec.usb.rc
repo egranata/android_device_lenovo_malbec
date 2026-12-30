@@ -4,7 +4,7 @@
 # writes run before the generic script writes UDC and binds the gadget. The
 # values are the MALBECW-725 pairs from the stock Lenovo init.qcom.usb.rc.
 
-on boot
+on boot && property:vendor.usb.use_gadget_hal=0
     setprop sys.usb.config ${persist.vendor.usb.config}
 
 on property:persist.vendor.usb.config=* && property:vendor.usb.use_gadget_hal=0

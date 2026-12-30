@@ -988,6 +988,25 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace(r'(?m)^EISV2Enable=0(?=\r?$)', 'EISV2Enable=1')
         .regex_replace(r'(?m)^EISV3Enable=0(?=\r?$)', 'EISV3Enable=1'),
 
+    # USB: malbec drops diag-router, so any `diag,*` composition in
+    # persist.vendor.usb.config leaves ffs.diag unbound and blocks UDC pullup
+    # in UsbGadget HAL on non-user builds. Default apq to `adb` and sanitize
+    # any already-persisted `*diag*` value on boot.
+    ('vendor/bin/init.qcom.usb.sh',): blob_fixup()
+        .regex_replace(
+            r'(?m)^(\t      "apq"\)\n\t          setprop persist\.vendor\.usb\.config )diag,adb\n',
+            r'\1adb\n',
+        )
+        .regex_replace(
+            r'(?m)^(      setprop persist\.vendor\.usb\.config diag,serial_cdev,rmnet,dpl,adb\nfi\n)',
+            r'\1\n# malbec does not ship diag-router, so ffs.diag never binds ep0 and blocks UDC pullup.\n'
+            r'case "$(getprop persist.vendor.usb.config)" in\n'
+            r'    *diag*)\n'
+            r'        setprop persist.vendor.usb.config adb\n'
+            r'        ;;\n'
+            r'esac\n',
+        ),
+
 }  # fmt: skip
 
 # Firmware images (xbl, tz, abl, modem, hyp, …) are deliberately not shipped
