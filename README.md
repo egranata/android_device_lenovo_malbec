@@ -52,13 +52,12 @@ malbec/
 
 | repo | path in tree |
 |---|---|
-| [`android_device_lenovo_malbec`](https://github.com/suddenBook/android_device_lenovo_malbec) | `device/lenovo/malbec` |
-| [`android_device_lenovo_malbec-kernel`](https://github.com/suddenBook/android_device_lenovo_malbec-kernel) | `device/lenovo/malbec-kernel` |
-| [`android_packages_apps_Launcher3`](https://github.com/suddenBook/android_packages_apps_Launcher3) | `packages/apps/Launcher3` |
-| [`proprietary_vendor_lenovo_malbec`](https://github.com/suddenBook/proprietary_vendor_lenovo_malbec) | `vendor/lenovo/malbec` |
+| [`android_device_lenovo_malbec`](https://github.com/egranata/android_device_lenovo_malbec) | `device/lenovo/malbec` |
+| [`android_device_lenovo_malbec-kernel`](https://github.com/egranata/android_device_lenovo_malbec-kernel) | `device/lenovo/malbec-kernel` |
+| [`proprietary_vendor_lenovo_malbec`](https://github.com/egranata/proprietary_vendor_lenovo_malbec) | `vendor/lenovo/malbec` |
 | [MindTheGapps `vendor_gapps`](https://gitlab.com/MindTheGapps/vendor_gapps) | `vendor/gapps` |
 
-The four suddenBook repositories track **`lineage-23.2`**; MindTheGapps tracks
+The three `malbec` repositories track **`lineage-23.2`**; MindTheGapps tracks
 its Android 16 **`baklava`** branch. These are moving revisions, so archive the
 resolved SHAs from a release build when byte-for-byte source selection matters.
 
@@ -197,7 +196,7 @@ every LineageOS feature flag falls back to its default. The authority is
 The device ships an unmodified Google GKI kernel; all hardware support arrives as
 loadable modules, so nothing is built from kernel source. The prebuilt kernel
 image, the stock `dtbo` and the three module sets live in
-[`android_device_lenovo_malbec-kernel`](https://github.com/suddenBook/android_device_lenovo_malbec-kernel).
+[`android_device_lenovo_malbec-kernel`](https://github.com/egranata/android_device_lenovo_malbec-kernel).
 
 Every partition in `AB_OTA_PARTITIONS` is rebuilt, `vendor`, `vendor_dlkm` and
 `odm` included — they are reassembled from extracted blobs rather than reused as
@@ -214,5 +213,6 @@ surface finish, not a panel vendor.
 
 ## Credits
 
-Reference bringup based on the SM8735 platform work in
-[`PixelOS-Devices/android_device_xiaomi_onyx`](https://github.com/PixelOS-Devices/android_device_xiaomi_onyx).
+- Initial `malbec` (`lineage-23.2`) bring-up by [`suddenBook`](https://github.com/suddenBook/android_device_lenovo_malbec) and [`malbec-dev`](https://github.com/malbec-dev).
+- Additional hardware/audio/stylus/folio/recovery fixes cherry-picked from [`crdroidandroid/android_device_lenovo_malbec`](https://github.com/crdroidandroid/android_device_lenovo_malbec) (`tank0412` / `hirero-exists`).
+- Reference SM8735 platform work in [`PixelOS-Devices/android_device_xiaomi_onyx`](https://github.com/PixelOS-Devices/android_device_xiaomi_onyx).

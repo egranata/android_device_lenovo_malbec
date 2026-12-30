@@ -1,24 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <manifest>
-  <remote name="suddenBook"
-          fetch="https://github.com/suddenBook"
-          revision="refs/heads/lineage-23.2" />
-
-  <remote name="malbec-dev"
-          fetch="https://github.com/malbec-dev"
+  <remote name="egranata"
+          fetch="https://github.com/egranata"
           revision="refs/heads/lineage-23.2" />
 
   <project path="device/lenovo/malbec"
            name="android_device_lenovo_malbec"
-           remote="suddenBook" />
+           remote="egranata" />
 
   <project path="device/lenovo/malbec-kernel"
            name="android_device_lenovo_malbec-kernel"
-           remote="malbec-dev" />
+           remote="egranata" />
 
   <project path="vendor/lenovo/malbec"
            name="proprietary_vendor_lenovo_malbec"
-           remote="malbec-dev" />
+           remote="egranata" />
 
   <remote name="mindthegapps"
           fetch="https://gitlab.com/MindTheGapps" />
